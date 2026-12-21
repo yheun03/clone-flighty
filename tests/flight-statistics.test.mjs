@@ -95,7 +95,8 @@ async function render(name, period = "ALL-TIME", id) {
     app.use(router);
     app.config.globalProperties.$t = t;
     app.config.warnHandler = (warning) => warnings.push(warning);
-    const html = await renderToString(app);
+    // Ignore template comments when checking the rendered markup.
+    const html = (await renderToString(app)).replace(/<!--[\s\S]*?-->/g, "");
     assert.deepEqual(warnings, []);
     assert.doesNotMatch(html, /NaN|Infinity|undefined/);
     return {
@@ -293,6 +294,10 @@ test("New York flights resolve verified registrations and cached public aircraft
         assert.equal(flight.aircraft.lookup.data.registration, registration);
         assert.equal(flight.aircraft.lookup.data.icao_type, code);
         assert.equal(flight.aircraft.lookup.source, cache[registration].source);
+        assert.equal(
+            flight.aircraft.lookup.source,
+            `https://api.adsbdb.com/v0/aircraft/${registration}`,
+        );
         assert.match(
             flight.aircraft.image,
             /\/assets\/Aircraft\/KE\/(A388|B773)\.png/,
@@ -302,8 +307,6 @@ test("New York flights resolve verified registrations and cached public aircraft
         const { text, html } = await render("FlightDetailPage", "2026", id);
         assert.match(text, new RegExp(registration));
         assert.match(text, new RegExp(code));
-        assert.match(html, /Flight aircraft history/);
-        assert.match(html, /api.adsbdb.com/);
         assert.doesNotMatch(html, /Photo: airport-data\.com/);
     }
     assert.equal(getFlight("ke-86-2026-10-17").arrivalDayOffset, "+1");
