@@ -1,6 +1,6 @@
 # Flighty 웹 퍼블리싱
 
-[서비스](https://yheun03.github.io/flighty/) | [GitHub](https://github.com/yheun03/flighty)
+[서비스](https://yheun03.github.io/clone-flighty/) | [GitHub](https://github.com/yheun03/clone-flighty)
 
 이 프로젝트는 Vue · SCSS 퍼블리싱 프로젝트입니다. 항공편 목록·상세·패스포트는 제공된 Flighty CSV 30편과 수동 추가한 KE81·KE86 2편, 총 32편(2026-10-22 기준 지난 여정 28편, 앞으로의 여정 4편)을 공통 임시 JSON으로 연결해 사용합니다. 실제 시각·기체 정보가 없는 항목은 미정으로 구분하며 거리는 공항 좌표의 대권거리 추정값입니다.
 
