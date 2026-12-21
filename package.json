@@ -1,5 +1,5 @@
 {
-    "name": "clone-flighty",
+    "name": "flighty",
     "private": true,
     "type": "module",
     "scripts": {

@@ -1,5 +1,7 @@
 # Flighty 웹 퍼블리싱
 
+[서비스](https://yheun03.github.io/flighty/) | [GitHub](https://github.com/yheun03/flighty)
+
 이 프로젝트는 Vue · SCSS 퍼블리싱 프로젝트입니다. 항공편 목록·상세·패스포트는 제공된 Flighty CSV 30편과 수동 추가한 KE81·KE86 2편, 총 32편(2026-10-22 기준 지난 여정 28편, 앞으로의 여정 4편)을 공통 임시 JSON으로 연결해 사용합니다. 실제 시각·기체 정보가 없는 항목은 미정으로 구분하며 거리는 공항 좌표의 대권거리 추정값입니다.
 
 - 항공편은 `src/data/temp/flights.json`에서 수정하며, 공항·항공사 기준 정보는 무료 공개 패키지에서 `src/data/reference/`로 생성합니다. 목록·상세·패스포트·비행·기체/좌석·지연 통계·검색이 같은 데이터를 참조합니다. `data:refresh`는 등록번호로 adsbdb 무료 API를 조회해 기체 스냅샷도 생성하며, 이후 실행에서는 캐시를 재사용합니다. 기체 정보 전체 갱신은 `npm run data:aircraft`로 실행합니다. 그 외 화면 문구와 독립적인 예시는 각 페이지의 `pageData`에서 관리합니다.
